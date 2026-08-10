@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Doubletake</title>
+  <g>
+    <rect x="12" y="18" width="84" height="68" rx="12" fill="#1a5fb4"/>
+    <rect x="12" y="18" width="84" height="64" rx="12" fill="#3584e4"/>
+    <rect x="20" y="26" width="68" height="46" rx="6" fill="#99c1f1"/>
+  </g>
+  <g>
+    <rect x="34" y="40" width="82" height="72" rx="12" fill="#9a9996"/>
+    <rect x="34" y="40" width="82" height="68" rx="12" fill="#f6f5f4"/>
+    <rect x="42" y="48" width="66" height="46" rx="6" fill="#241f31"/>
+    <circle cx="58" cy="82" r="4" fill="#f6f5f4"/>
+    <path d="M58 72a10 10 0 0 1 10 10M58 62a20 20 0 0 1 20 20"
+          fill="none" stroke="#f6f5f4" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

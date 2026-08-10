@@ -1,0 +1,166 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: doubletake-gtk\n"
+"PO-Revision-Date: 2026-08-11 00:00+0900\n"
+"Last-Translator: doubletake-gtk contributors\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "AirPlay Mirroring"
+msgstr "AirPlayミラーリング"
+
+msgid "Refresh AirPlay Devices"
+msgstr "AirPlayデバイスを再検索"
+
+msgid "Searching for AirPlay Devices"
+msgstr "AirPlayデバイスを検索中"
+
+msgid "Searching for available receivers on the same network."
+msgstr "同じネットワーク上の利用可能なレシーバーを検索しています。"
+
+msgid "Search Again"
+msgstr "再検索"
+
+msgid "Searching for AirPlay devices"
+msgstr "AirPlayデバイスを検索中"
+
+msgid "Connecting to the doubletake service…"
+msgstr "doubletakeサービスに接続しています…"
+
+msgid "Starting the background service…"
+msgstr "バックグラウンドサービスを起動しています…"
+
+msgid "The request could not be completed"
+msgstr "リクエストを完了できませんでした"
+
+msgid "No AirPlay Devices Found"
+msgstr "AirPlayデバイスが見つかりません"
+
+msgid "Make sure the receiver is turned on and connected to the same network."
+msgstr "レシーバーの電源が入り、同じネットワークに接続されていることを確認してください。"
+
+msgid "Now Mirroring"
+msgstr "ミラーリング中"
+
+msgid "My Devices"
+msgstr "マイデバイス"
+
+msgid "Previously paired AirPlay receivers"
+msgstr "以前にペアリングしたAirPlayレシーバー"
+
+msgid "Nearby Devices"
+msgstr "近くのデバイス"
+
+msgid "AirPlay Device"
+msgstr "AirPlayデバイス"
+
+msgid "AirPlay receiver"
+msgstr "AirPlayレシーバー"
+
+msgid "{kind} · Mirroring"
+msgstr "{kind} · ミラーリング中"
+
+msgid "{kind} · Connecting"
+msgstr "{kind} · 接続中"
+
+msgid "{kind} · Paired"
+msgstr "{kind} · ペアリング済み"
+
+msgid "{kind} · Offline"
+msgstr "{kind} · オフライン"
+
+msgid "{kind} · Available"
+msgstr "{kind} · 接続可能"
+
+msgid "Unmute"
+msgstr "ミュート解除"
+
+msgid "Mute"
+msgstr "ミュート"
+
+msgid "Connecting"
+msgstr "接続中"
+
+msgid "Disconnect"
+msgstr "接続解除"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Disconnect Mirroring"
+msgstr "ミラーリングを解除"
+
+msgid "Mirror to {name}"
+msgstr "{name}にミラーリング"
+
+msgid "Password Required"
+msgstr "パスワードを入力"
+
+msgid "AirPlay PIN"
+msgstr "AirPlay PINを入力"
+
+msgid "Enter the AirPlay password configured for {name}."
+msgstr "{name}に設定されたAirPlayパスワードを入力してください。"
+
+msgid "Enter the 4-digit PIN shown on {name}."
+msgstr "{name}に表示された4桁のPINを入力してください。"
+
+msgid "AirPlay Password"
+msgstr "AirPlayパスワード"
+
+msgid "4-digit PIN"
+msgstr "4桁のPIN"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Enter a valid 4-digit PIN"
+msgstr "正しい4桁のPINを入力してください"
+
+msgid "Enter a password"
+msgstr "パスワードを入力してください"
+
+msgid "Main Menu"
+msgstr "メインメニュー"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "About Doubletake"
+msgstr "Doubletakeについて"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Display Language"
+msgstr "表示言語"
+
+msgid "Changes are applied immediately"
+msgstr "変更はすぐに適用されます"
+
+msgid "GTK frontend for AirPlay screen mirroring on Linux"
+msgstr "Linux向けAirPlay画面ミラーリング用GTKフロントエンド"
+
+msgid "Daemon response has an invalid format"
+msgstr "デーモンの応答形式が正しくありません"
+
+msgid "The background service could not be started"
+msgstr "バックグラウンドサービスを起動できませんでした"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "If a screen selection dialog appears, choose what you want to share."
+msgstr "画面選択ダイアログが表示されたら、共有する画面を選択してください。"
+
+msgid "AirPlay Service Unavailable"
+msgstr "AirPlayサービスを利用できません"
+
+msgid "Retry the service. If it still fails, check the installation guide and service logs."
+msgstr "サービスを再試行してください。失敗が続く場合は、インストールガイドとサービスログを確認してください。"

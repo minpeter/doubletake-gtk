@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Doubletake
+GenericName=AirPlay Screen Mirroring
+GenericName[ko]=AirPlay 화면 미러링
+GenericName[ja]=AirPlay画面ミラーリング
+Comment=Mirror your Linux desktop to an AirPlay receiver
+Comment[ko]=Linux 데스크톱을 AirPlay 수신기에 미러링
+Comment[ja]=LinuxデスクトップをAirPlayレシーバーにミラーリング
+Exec=doubletake-gtk
+Icon=io.github.minpeter.DoubletakeGtk
+Terminal=false
+Categories=GTK;GNOME;AudioVideo;
+Keywords=AirPlay;Apple TV;Mirroring;Screen Sharing;
+Keywords[ko]=AirPlay;Apple TV;미러링;화면 공유;
+Keywords[ja]=AirPlay;Apple TV;ミラーリング;画面共有;
+StartupNotify=true
+DBusActivatable=false

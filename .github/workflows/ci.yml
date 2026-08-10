@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            appstream desktop-file-utils gettext gir1.2-adw-1 gir1.2-gtk-4.0 \
+            libxml2-utils python3-gi
+      - name: Validate translations
+        run: |
+          msgfmt --check -o /tmp/doubletake-gtk-ko.mo doubletake_gtk/locale/ko/LC_MESSAGES/doubletake-gtk.po
+          msgfmt --check -o /tmp/doubletake-gtk-ja.mo doubletake_gtk/locale/ja/LC_MESSAGES/doubletake-gtk.po
+      - name: Run tests
+        run: /usr/bin/python3 -m unittest discover -s tests -v
+      - name: Validate integration files
+        run: |
+          /usr/bin/python3 -m py_compile doubletake_gtk/app.py doubletake_gtk/i18n.py doubletake_gtk/model.py
+          desktop-file-validate packaging/io.github.minpeter.DoubletakeGtk.desktop
+          xmllint --noout data/io.github.minpeter.DoubletakeGtk.metainfo.xml
+          appstreamcli validate --no-net data/io.github.minpeter.DoubletakeGtk.metainfo.xml
+          sh -n install.sh uninstall.sh packaging/doubletake-gtk packaging/doubletake-gtk.system
