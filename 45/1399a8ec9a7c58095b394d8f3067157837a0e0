@@ -1,0 +1,21 @@
+LICENSE
+  s_e2c7ed5e71bf2c::t_a9ba268a7b0ac6 1-165
+packaging/doubletake-gtk.system
+  s_e2c7ed5e71bf2c::t_0977829aff54fa 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.21",
+  "base_commit_sha": "451399a8ec9a7c58095b394d8f3067157837a0e0",
+  "prompts": {},
+  "sessions": {
+    "s_e2c7ed5e71bf2c": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fe9f0-3aa1-7c23-a06d-28b31187adb5",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Woonggi Min <62207008+minpeter@users.noreply.github.com>"
+    }
+  }
+}
