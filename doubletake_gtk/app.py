@@ -19,6 +19,7 @@ gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
 from model import (  # noqa: E402
+    credential_prompts,
     load_cache,
     merged_devices,
     paired_device_ids,
@@ -88,6 +89,7 @@ class AirPlayWindow(Adw.ApplicationWindow):
         self.cache = load_cache(CACHE_PATH)
         self.pending: set[str] = set()
         self.prompted_targets: set[str] = set()
+        self.last_connect_target = ""
         self.daemon_start_attempted = False
         self.has_loaded_devices = False
         self.is_refreshing = False
@@ -332,19 +334,33 @@ class AirPlayWindow(Adw.ApplicationWindow):
             self.content_stack.set_visible_child_name("empty")
         self.run_request("discover", callback=self.handle_discover)
 
+    def _device_name_for_ip(self, ip: str) -> str:
+        if not ip:
+            return ""
+        for item in self.discovered:
+            if str(item.get("ip") or "") == ip:
+                return str(item.get("name") or ip)
+        for item in self.cache.values():
+            if str(item.get("ip") or "") == ip:
+                return str(item.get("name") or ip)
+        return ip
+
     def handle_status(self, response: dict[str, Any]) -> None:
         if response.get("ok"):
             self.streams = list(response.get("streams") or [])
+            prompts = credential_prompts(
+                response,
+                fallback_target=self.last_connect_target,
+                fallback_name=self._device_name_for_ip(self.last_connect_target),
+            )
             waiting_targets: set[str] = set()
-            for stream in self.streams:
-                kind = str(stream.get("credential_kind") or "")
-                if stream.get("state") == "pin_required" or kind:
-                    target = str(stream.get("device_ip") or "")
-                    if target:
-                        waiting_targets.add(target)
-                        if target not in self.prompted_targets:
-                            self.prompted_targets.add(target)
-                            self.show_credential_dialog(stream)
+            for prompt in prompts:
+                prompt_key = str(prompt.get("prompt_key") or prompt.get("device_ip") or "")
+                if prompt_key:
+                    waiting_targets.add(prompt_key)
+                    if prompt_key not in self.prompted_targets:
+                        self.prompted_targets.add(prompt_key)
+                        self.show_credential_dialog(prompt)
             self.prompted_targets.intersection_update(waiting_targets)
             error = str(response.get("error") or "")
             if error:
@@ -443,6 +459,7 @@ class AirPlayWindow(Adw.ApplicationWindow):
         self.groups_box.append(group)
 
     def connect_to(self, target: str) -> None:
+        self.last_connect_target = target
         self.toast(
             self.tr("If a screen selection dialog appears, choose what you want to share."),
             timeout=6,
@@ -531,6 +548,8 @@ class AirPlayWindow(Adw.ApplicationWindow):
 
     def show_credential_dialog(self, stream: dict[str, Any]) -> None:
         target = str(stream.get("device_ip") or "")
+        prompt_key = str(stream.get("prompt_key") or target)
+        is_legacy = bool(stream.get("legacy"))
         name = str(stream.get("device") or target or "Apple TV")
         kind = str(stream.get("credential_kind") or "pin")
         is_password = kind == "password"
@@ -563,7 +582,7 @@ class AirPlayWindow(Adw.ApplicationWindow):
             if response == "connect":
                 valid = bool(value) if is_password else len(value) == 4 and value.isdigit()
                 if not valid:
-                    self.prompted_targets.discard(target)
+                    self.prompted_targets.discard(prompt_key)
                     self.toast(
                         self.tr("Enter a valid 4-digit PIN")
                         if not is_password
@@ -571,6 +590,11 @@ class AirPlayWindow(Adw.ApplicationWindow):
                     )
                     return
                 self.run_request("connect", target, value)
+            elif is_legacy:
+                # doubletake <= 0.4.0 clears pendingTarget only when disconnect
+                # is sent without a target (which also stops active streams).
+                if not self.streams:
+                    self.run_request("disconnect")
             else:
                 self.run_request("disconnect", target)
 
