@@ -123,6 +123,74 @@ def merged_devices(
     return result
 
 
+def credential_prompts(
+    response: dict[str, Any],
+    fallback_target: str = "",
+    fallback_name: str = "",
+) -> list[dict[str, Any]]:
+    """Extract pending PIN/password prompts from a daemon status response.
+
+    Supports both doubletake >= 0.5.0 (per-stream `state == "pin_required"` /
+    `credential_kind` entries in `streams`) and legacy doubletake <= 0.4.0
+    responses that signal PIN entry only via top-level `state == "pin_required"`
+    or `needs_pin == True` while omitting the pending target from `streams`.
+    """
+    streams = list(response.get("streams") or [])
+    prompts: list[dict[str, Any]] = []
+    for stream in streams:
+        if not isinstance(stream, dict):
+            continue
+        kind = str(stream.get("credential_kind") or "")
+        if stream.get("state") == "pin_required" or kind:
+            target = str(stream.get("device_ip") or "")
+            if target:
+                prompts.append(
+                    {
+                        "device_ip": target,
+                        "device": str(stream.get("device") or target),
+                        "credential_kind": kind or "pin",
+                        "prompt_key": target,
+                        "legacy": False,
+                    }
+                )
+    if prompts:
+        return prompts
+
+    top_kind = str(response.get("credential_kind") or "")
+    needs_prompt = (
+        response.get("state") == "pin_required"
+        or bool(response.get("needs_pin"))
+        or bool(response.get("needs_credential"))
+        or bool(top_kind)
+    )
+    if not needs_prompt:
+        return []
+
+    streaming_ips = {
+        str(stream.get("device_ip") or "")
+        for stream in streams
+        if isinstance(stream, dict) and stream.get("state") == "streaming"
+    }
+    top_ip = str(response.get("device_ip") or "")
+    top_name = str(response.get("device") or "")
+    if top_ip and top_ip not in streaming_ips:
+        target = top_ip
+        name = top_name or fallback_name or target
+    else:
+        target = fallback_target
+        name = fallback_name or target
+
+    return [
+        {
+            "device_ip": target,
+            "device": name,
+            "credential_kind": top_kind or "pin",
+            "prompt_key": target or "__legacy_pending__",
+            "legacy": True,
+        }
+    ]
+
+
 def load_cache(path: Path) -> dict[str, dict[str, Any]]:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
